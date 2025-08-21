@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoShare - Smart Food Redistribution</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                🌱 EcoShare
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#list-food">List Food</a></li>
+                    <li><a href="#available-food">Available Food</a></li>
+                    <li><a href="#analytics">Analytics</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li>
+                        <button class="theme-toggle" id="themeToggle">
+                            <span id="themeIcon">🌙</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <h1>Smart Food Redistribution</h1>
+            <p>Connecting surplus food with those who need it - building a zero-waste campus community</p>
+            <div class="cta-buttons">
+                <a href="#list-food" class="btn btn-primary">List Surplus Food</a>
+                <a href="#available-food" class="btn btn-secondary">Find Available Food</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Features Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2>How EcoShare Works</h2>
+                <p>A comprehensive platform for campus food waste reduction</p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3>List Surplus Food</h3>
+                    <p>Canteens can easily list excess food with details about type, quantity, freshness, and pickup
+                        windows.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔔</div>
+                    <h3>Real-Time Notifications</h3>
+                    <p>Instant alerts to registered users about available food with location and quantity details.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Food Safety Tracking</h3>
+                    <p>Advanced tagging system with freshness indicators and automatic removal after expiry.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Impact Analytics</h3>
+                    <p>Track food saved, environmental impact, and community reach with detailed dashboards.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- List Food Section -->
+        <section class="section" id="list-food">
+            <div class="section-header">
+                <h2>List Surplus Food</h2>
+                <p>Help reduce waste by listing your excess food</p>
+            </div>
+            <div class="form-container">
+                <form id="foodForm">
+                    <div class="form-group">
+                        <label for="foodType">Food Type</label>
+                        <select id="foodType" required>
+                            <option value="">Select food type</option>
+                            <option value="meals">Prepared Meals</option>
+                            <option value="snacks">Snacks</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="beverages">Beverages</option>
+                            <option value="bakery">Bakery Items</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="foodName">Food Name</label>
+                        <input type="text" id="foodName" placeholder="e.g., Vegetable Curry, Sandwiches" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="text" id="quantity" placeholder="e.g., 20 portions, 5 kg" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Pickup Location</label>
+                        <input type="text" id="location" placeholder="e.g., Main Canteen, Block A" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="availableUntil">Available Until</label>
+                        <input type="datetime-local" id="availableUntil" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="safeHours">Safe to Eat For (Hours)</label>
+                        <select id="safeHours" required>
+                            <option value="">Select duration</option>
+                            <option value="2">2 hours</option>
+                            <option value="4">4 hours</option>
+                            <option value="6">6 hours</option>
+                            <option value="12">12 hours</option>
+                            <option value="24">24 hours</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" rows="3"
+                            placeholder="Storage instructions, allergen information, etc."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">List Food Item</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Available Food Section -->
+        <section class="section" id="available-food">
+            <div class="section-header">
+                <h2>Available Food Items</h2>
+                <p>Fresh surplus food ready for pickup</p>
+            </div>
+            <div id="foodItems" class="food-items">
+                <!-- Food items will be populated here -->
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="section" id="analytics">
+            <div class="section-header">
+                <h2>Environmental Impact</h2>
+                <p>See the positive change we're making together</p>
+            </div>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="analytics-number" id="foodSaved">0</div>
+                    <div class="analytics-label">kg Food Saved</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-number" id="carbonSaved">0</div>
+                    <div class="analytics-label">kg CO₂ Avoided</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-number" id="peopleServed">0</div>
+                    <div class="analytics-label">People Served</div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-number" id="waterSaved">0</div>
+                    <div class="analytics-label">L Water Saved</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Integration Section -->
+        <section class="section" id="events">
+            <div class="section-header">
+                <h2>Campus Events Integration</h2>
+                <p>Automated reminders for event organizers</p>
+            </div>
+            <div class="card">
+                <h3>Upcoming Events</h3>
+                <div id="eventsList">
+                    <p>No upcoming events. Check back later!</p>
+                </div>
+                <button class="btn btn-primary mt-4" onclick="addEventReminder()">Add Event Reminder</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Container -->
+    <div id="notification" class="notification">
+        <div id="notificationMessage"></div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>
