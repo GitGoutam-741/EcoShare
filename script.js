@@ -1,5 +1,4 @@
-
-    
+ 
         // Global variables
         let foodItems = [];
         let currentTheme = localStorage.getItem('theme') || 'light';
@@ -22,13 +21,13 @@
 
         // Theme Management
         function initializeTheme() {
-            document.documentElement.setAttribute('data-theme', currentTheme);
+            document.body.className = currentTheme === 'dark' ? 'dark-theme' : '';
             updateThemeIcon();
         }
 
         function toggleTheme() {
             currentTheme = currentTheme === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', currentTheme);
+            document.body.className = currentTheme === 'dark' ? 'dark-theme' : '';
             localStorage.setItem('theme', currentTheme);
             updateThemeIcon();
         }
@@ -209,3 +208,166 @@
                 <button class="btn btn-primary" onclick="confirmReservation(${itemId})">Confirm Reservation</button>
             `);
         }
+
+        // Confirm reservation
+        function confirmReservation(itemId) {
+            const name = document.getElementById('reserverName').value;
+            const contact = document.getElementById('reserverContact').value;
+            
+            if (!name || !contact) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Remove item from available list (simulate reservation)
+            foodItems = foodItems.filter(f => f.id !== itemId);
+            renderFoodItems();
+            closeModal();
+            
+            // Update analytics
+            analytics.peopleServed += 1;
+            updateAnalytics();
+            
+            showNotification('Food item reserved successfully! You will receive pickup details shortly.', 'success');
+        }
+
+        // Show food details
+        function showFoodDetails(itemId) {
+            const item = foodItems.find(f => f.id === itemId);
+            if (!item) return;
+            
+            const timeLeft = getTimeLeft(item.availableUntil);
+            const freshnessStatus = getFreshnessStatus(item);
+            
+            showModal(`
+                <h3>${item.name}</h3>
+                <div class="mb-4">
+                    <p><strong>Type:</strong> ${item.type.charAt(0).toUpperCase() + item.type.slice(1)}</p>
+                    <p><strong>Quantity:</strong> ${item.quantity}</p>
+                    <p><strong>Location:</strong> ${item.location}</p>
+                    <p><strong>Available until:</strong> ${timeLeft}</p>
+                    <p><strong>Safe to eat for:</strong> ${item.safeHours} hours</p>
+                    <p><strong>Status:</strong> <span class="food-tag ${freshnessStatus.class}">${freshnessStatus.text}</span></p>
+                    <p><strong>Listed on:</strong> ${item.listedAt.toLocaleDateString()} at ${item.listedAt.toLocaleTimeString()}</p>
+                    ${item.notes ? `<p><strong>Notes:</strong> ${item.notes}</p>` : ''}
+                </div>
+                <button class="btn btn-primary" onclick="closeModal(); reserveFood(${itemId})">Reserve This Item</button>
+            `);
+        }
+
+        // Check expired items
+        function checkExpiredItems() {
+            const originalLength = foodItems.length;
+            foodItems = foodItems.filter(item => item.availableUntil > new Date());
+            
+            if (foodItems.length !== originalLength) {
+                renderFoodItems();
+                showNotification('Some expired items have been automatically removed', 'warning');
+            }
+        }
+
+        // Update analytics
+        function updateAnalytics() {
+            // Simulate calculations based on food items
+            analytics.foodSaved += Math.floor(Math.random() * 5) + 1;
+            analytics.carbonSaved = Math.floor(analytics.foodSaved * 2.3); // Rough calculation
+            analytics.waterSaved = Math.floor(analytics.foodSaved * 15.5); // Rough calculation
+            
+            document.getElementById('foodSaved').textContent = analytics.foodSaved;
+            document.getElementById('carbonSaved').textContent = analytics.carbonSaved;
+            document.getElementById('peopleServed').textContent = analytics.peopleServed;
+            document.getElementById('waterSaved').textContent = analytics.waterSaved;
+        }
+
+        // Send notifications to users
+        function sendNotificationToUsers(foodItem) {
+            // Simulate sending notifications
+            console.log(`Notification sent: New food item available - ${foodItem.name}`);
+        }
+
+        // Modal functions
+        function showModal(content) {
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Notification function
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const messageElement = document.getElementById('notificationMessage');
+            
+            messageElement.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Add event reminder
+        function addEventReminder() {
+            showModal(`
+                <h3>Add Event Reminder</h3>
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" placeholder="e.g., Tech Symposium 2024" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Event Date</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Event Location</label>
+                    <input type="text" id="eventLocation" placeholder="e.g., Main Auditorium" required>
+                </div>
+                <div class="form-group">
+                    <label for="expectedAttendees">Expected Attendees</label>
+                    <input type="number" id="expectedAttendees" placeholder="e.g., 200" required>
+                </div>
+                <button class="btn btn-primary" onclick="confirmEventReminder()">Add Reminder</button>
+            `);
+        }
+
+        // Confirm event reminder
+        function confirmEventReminder() {
+            const name = document.getElementById('eventName').value;
+            const date = document.getElementById('eventDate').value;
+            const location = document.getElementById('eventLocation').value;
+            const attendees = document.getElementById('expectedAttendees').value;
+            
+            if (!name || !date || !location || !attendees) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Add to events list
+            const eventsList = document.getElementById('eventsList');
+            eventsList.innerHTML = `
+                <div class="food-item">
+                    <div class="food-info">
+                        <h4>${name}</h4>
+                        <p><strong>Date:</strong> ${new Date(date).toLocaleDateString()}</p>
+                        <p><strong>Location:</strong> ${location}</p>
+                        <p><strong>Expected Attendees:</strong> ${attendees}</p>
+                        <p><strong>Status:</strong> <span class="food-tag tag-warning">Reminder Set</span></p>
+                    </div>
+                </div>
+            `;
+            
+            closeModal();
+            showNotification('Event reminder added successfully!', 'success');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    
